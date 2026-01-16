@@ -1,4 +1,4 @@
-import { SliderQuestion as SliderQuestionType } from '../types';
+import { SliderQuestion as SliderQuestionType } from "../types";
 
 interface SliderQuestionProps {
   question: SliderQuestionType;
@@ -55,7 +55,7 @@ export default function SliderQuestion({ question, value, onChange }: SliderQues
         {value !== null && (
           <div className="text-center mt-4">
             <span className="text-xl font-semibold text-black">
-              {question.id === 'money-spend' ? `$${value.toLocaleString()}` : value}
+              {question.id === "money-spend" ? `$${value.toLocaleString()}` : value}
             </span>
           </div>
         )}

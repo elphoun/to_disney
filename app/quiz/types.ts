@@ -1,11 +1,11 @@
 export interface YesNoQuestion {
-  type: 'yesno';
+  type: "yesno";
   id: string;
   question: string;
 }
 
 export interface SliderQuestion {
-  type: 'slider';
+  type: "slider";
   id: string;
   question: string;
   min: number;
@@ -15,14 +15,14 @@ export interface SliderQuestion {
 }
 
 export interface TextQuestion {
-  type: 'text';
+  type: "text";
   id: string;
   question: string;
   placeholder?: string;
 }
 
 export interface ImageQuestion {
-  type: 'images';
+  type: "images";
   id: string;
   question: string;
   options: { id: string; label: string; imageUrl: string }[];

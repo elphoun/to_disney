@@ -1,4 +1,4 @@
-import { TextQuestion as TextQuestionType } from '../types';
+import { TextQuestion as TextQuestionType } from "../types";
 
 interface TextQuestionProps {
   question: TextQuestionType;
@@ -15,7 +15,7 @@ export default function TextQuestion({ question, value, onChange }: TextQuestion
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={question.placeholder || 'Type your answer...'}
+          placeholder={question.placeholder || "Type your answer..."}
           className="w-full px-6 py-4 text-lg text-black border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
         />
       </div>

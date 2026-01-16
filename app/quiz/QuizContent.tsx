@@ -1,5 +1,6 @@
-import { Question } from '../types';
-import QuestionRenderer from './QuestionRenderer';
+import { Question } from "./types";
+import QuestionRenderer from "./QuestionRenderer";
+import Button from "../components/Button";
 
 interface QuizContentProps {
   currentQuestion: Question;
@@ -30,19 +31,16 @@ export default function QuizContent({
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-cyan-100 via-blue-100 to-cyan-200">
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-linear-to-br from-cyan-100 via-blue-100 to-cyan-200">
       <div className="w-full max-w-4xl">
         {/* Home Button */}
         <div className="mb-4">
-          <button
-            onClick={onGoHome}
-            className="text-black/80 hover:text-black transition-colors flex items-center gap-2"
-          >
+          <Button variant="redirect" onClick={onGoHome}>
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back to Home
-          </button>
+          </Button>
         </div>
 
         {/* Progress Bar */}
@@ -74,41 +72,26 @@ export default function QuizContent({
 
         {/* Navigation Buttons */}
         <div className="flex justify-between gap-4">
-          <button
+          <Button
+            text="Previous"
             onClick={onPrevious}
+            variant="gray"
             disabled={currentQuestionIndex === 0}
-            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-              currentQuestionIndex === 0
-                ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                : 'bg-gray-300 text-gray-800 hover:bg-gray-400'
-            }`}
-          >
-            Previous
-          </button>
+          />
           {isLastQuestion ? (
-            <button
+            <Button
+              text="Finish"
               onClick={onFinish}
+              variant="finish"
               disabled={!isAnswerValid}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                !isAnswerValid
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-green-600 text-white hover:bg-green-700'
-              }`}
-            >
-              Finish
-            </button>
+            />
           ) : (
-            <button
+            <Button
+              text="Next"
               onClick={onNext}
+              variant="primary"
               disabled={!isAnswerValid}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                !isAnswerValid
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
-              }`}
-            >
-              Next
-            </button>
+            />
           )}
         </div>
       </div>
